@@ -1,0 +1,34 @@
+name: Deploy portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch videos
+        run: |
+          mkdir -p site/v && cp index.html site/
+          SRC=https://289ea296-2dbb-45b4-9516-60c8eb5b3b1e.frame.claudeusercontent.com
+          for f in $(grep -oE 'v/[a-z0-9_]+\.(mp4|jpg)' index.html | sort -u); do
+            curl -fsSL --retry 3 -o "site/$f" "$SRC/$f"
+          done
+          ls -la site/v
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: dep
+        uses: actions/deploy-pages@v4

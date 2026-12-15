@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset=utf8><title>Ayush Singh, Video Editor</title><meta name="description" content="Ayush Singh, video editor in Bangalore. Brand films, reels and educational videos."><meta property="og:title" content="Ayush Singh, Video Editor"><meta property="og:image" content="v/film_outing.jpg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single editing-timeline page. Each chapter has a timecode gutter on the left and a content column on the right. */
+:root{--bg:#eef0f3;--surface:#fff;--fg:#14171d;--muted:#566070;--line:#d6dbe3;--accent:#2f4fe0;--accent-fg:#fff;--todo:#b45309;--todo-bg:#fff4e0;--shadow:0 24px 50px -28px rgba(15,22,60,.45);
+--font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--surface:#171b24;--fg:#edf0f6;--muted:#9aa3b5;--line:#293040;--accent:#8ba2ff;--accent-fg:#0d1020;--todo:#f5b866;--todo-bg:#2b2112;--shadow:0 24px 50px -28px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--surface:#171b24;--fg:#edf0f6;--muted:#9aa3b5;--line:#293040;--accent:#8ba2ff;--accent-fg:#0d1020;--todo:#f5b866;--todo-bg:#2b2112;--shadow:0 24px 50px -28px rgba(0,0,0,.8);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.08}
+.tc{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar nav{display:flex;gap:1.2rem;flex-wrap:wrap}
+.bar nav a{color:var(--fg);text-decoration:none;font-weight:500;font-size:.93rem}
+.bar nav a:hover{color:var(--accent)}
+.hero{padding-block:clamp(2rem,6vw,4rem) 2rem;display:grid;gap:1.3rem}
+.hero h1{font-size:clamp(2.8rem,9vw,6rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:var(--accent)}
+.lead{max-width:40rem;font-size:1.15rem;color:var(--muted);margin:0}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--fg);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.cine,.phone{position:relative;overflow:hidden;background:#0b0d12;box-shadow:var(--shadow);max-width:100%}
+.cine{aspect-ratio:16/9;border-radius:14px}
+.phone{aspect-ratio:9/16;border-radius:20px}
+.hero-v{aspect-ratio:1280/548}
+.cine video,.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#0b0d12}
+.cap{position:absolute;left:1rem;bottom:.8rem;color:#fff;font:500 .76rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.snd{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;padding:.4rem .8rem;font:600 .74rem var(--font-mono);background:rgba(10,12,20,.74);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.snd[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.badge{position:absolute;left:10px;top:10px;border-radius:999px;padding:.3rem .7rem;font:600 .74rem var(--font-mono);background:var(--accent);color:var(--accent-fg)}
+.track{display:grid;grid-template-columns:5fr 4fr 3fr;gap:4px}
+.clip{padding:.65rem .9rem;border-radius:6px;background:var(--surface);border:1px solid var(--line);min-width:0;text-decoration:none;color:var(--fg)}
+.clip b{display:block;font-family:var(--font-display);font-size:1.05rem}
+.clip:first-child{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.clip:first-child .tc{color:inherit;opacity:.85}
+@media(max-width:640px){.track{grid-template-columns:minmax(0,1fr)}}
+.ruler{height:26px;border-top:2px solid var(--fg);background:repeating-linear-gradient(90deg,var(--fg) 0 2px,transparent 2px 24px) top/100% 12px no-repeat,repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 6px) top/100% 6px no-repeat}
+section{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.5rem;padding-block:3.2rem;border-top:1px solid var(--line);scroll-margin-top:4.5rem}
+section>.tc{padding-top:.6rem}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);gap:.4rem}}
+h2{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:700;margin-bottom:.6rem}
+.intro{max-width:40rem;margin:0 0 1.2rem;color:var(--muted)}
+.sub{margin:2.8rem 0 .3rem;font-family:var(--font-display);font-size:1.45rem;font-weight:700;scroll-margin-top:4.5rem}
+.sub:first-of-type{margin-top:1.6rem}
+.sub+p{margin:0 0 1rem;color:var(--muted);max-width:40rem}
+.grid{display:grid;gap:1.6rem 1.4rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.grid.three{grid-template-columns:minmax(0,1fr)}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .8rem}}
+.item{display:grid;gap:.5rem;align-content:start;min-width:0}
+.item h3{font-size:1.15rem;font-weight:700;margin-top:.3rem}
+.item p{margin:0;font-size:.95rem;color:var(--muted)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{font:400 .72rem var(--font-mono);padding:.15rem .5rem;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.stats{display:flex;gap:2.2rem;flex-wrap:wrap;margin:1.2rem 0 .5rem}
+.stats b{display:block;font-family:var(--font-display);font-size:1.9rem;line-height:1}
+.stats span{font-size:.85rem;color:var(--muted)}
+.note{margin-top:2rem;font-size:.92rem;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:1.6rem;color:var(--muted);max-width:36rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem 2rem}
+.skills h3{font:500 .78rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:.3rem 0;border-bottom:1px solid var(--line)}
+.contact{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.contact li{display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.contact .tc{min-width:6rem}
+.fill{background:var(--todo-bg);color:var(--todo);padding:0 .35rem;border-radius:3px;font-family:var(--font-mono);font-size:.85em}
+footer{padding-block:2rem 3rem;border-top:2px solid var(--fg)}
+</style>
+<div class="wrap">
+<header class="bar"><span class="tc">Ayush · Video editor</span>
+<nav aria-label="Sections"><a href="#films">Films</a><a href="#short">Short-form</a><a href="#education">Educational</a><a href="#zenant">Zenant</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav></header>
+<div class="hero">
+<span class="tc">00:00:00:00 · Bangalore</span>
+<h1>Footage in. <span>Stories out.</span></h1>
+<p class="lead">I'm Ayush, a video editor who also shoots. I turn raw footage into brand films, reels and lessons that people watch to the end, for a video-AI company and a rental platform. Press nothing: every video below already plays.</p>
+<div class="cine hero-v"><video src="v/film_outing.mp4" poster="v/film_outing.jpg" muted loop playsinline preload="auto"></video><span class="cap">The Team Behind the Code · Fastcode AI</span><button class="snd" aria-pressed="false" type="button">Sound off</button></div>
+<div class="cta"><a class="btn primary" href="#films">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+<div class="track" aria-label="Career timeline"><a class="clip" href="#films"><span class="tc">Now</span><b>Fastcode AI</b></a><a class="clip" href="#zenant"><span class="tc">Then</span><b>Zenant</b></a><a class="clip" href="#studio"><span class="tc">Began</span><b>Poonam Photography</b></a></div>
+</div>
+<div class="ruler" aria-hidden="true"></div>
+
+<section id="films"><span class="tc">00:00:10:00<br>Chapter 3<br>Fastcode AI</span><div>
+<h2>Fastcode AI</h2>
+<p class="intro">Brand films, product videos and lessons for a video-AI company. Clients watch these in the US, Germany and Saudi Arabia, so the finish has to hold up. Every video plays here. Tap Sound on to hear one.</p>
+<div class="sub" id="films-sub">Films</div><p>Story-led films with motion graphics, interviews and sound design.</p>
+<div class="grid"><article class="item"><div class="cine"><video src="v/film_story.mp4" poster="v/film_story.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Story film with motion graphics</h3><div class="chips"><span class="chip">16:9</span><span class="chip">0:59</span><span class="chip">Captions, Slack UI, diagrams</span></div></article><article class="item"><div class="cine"><video src="v/film_office.mp4" poster="v/film_office.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Part 2: The office move</h3><div class="chips"><span class="chip">16:9</span><span class="chip">1:13</span><span class="chip">Interviews, location tags</span></div></article><article class="item"><div class="cine"><video src="v/film_seq.mp4" poster="v/film_seq.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Brand film sequence</h3><div class="chips"><span class="chip">16:9</span><span class="chip">0:57</span><span class="chip">Motion graphics</span></div></article><article class="item"><div class="cine"><video src="v/film_server.mp4" poster="v/film_server.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Server arrival</h3><div class="chips"><span class="chip">16:9</span><span class="chip">0:40</span><span class="chip">Behind the scenes</span></div></article></div>
+<div class="sub" id="short">Short-form</div><p>Vertical cuts built for LinkedIn and Instagram.</p>
+<div class="grid four"><article class="item tall"><div class="phone"><video src="v/portrait30.mp4" poster="v/portrait30.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>30-second brand reel</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:30</span></div></article><article class="item tall"><div class="phone"><video src="v/sounds.mp4" poster="v/sounds.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Sounds of Fastcode</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:35</span><span class="chip">Office ASMR</span></div></article><article class="item tall"><div class="phone"><video src="v/physical.mp4" poster="v/physical.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Physical AI, voice-over</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:54</span></div></article><article class="item tall"><div class="phone"><video src="v/neurips.mp4" poster="v/neurips.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>NeurIPS video</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:23</span></div></article></div>
+<div class="sub" id="education">Educational series: AI Masterclass</div><p>Lessons for a cohort-based AI course, edited for a clear, steady explanation. The series opens with the restart promo.</p>
+<div class="grid three"><article class="item"><div class="cine"><video src="v/aimrestart.mp4" poster="v/aimrestart.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>AI Masterclass restart</h3><div class="chips"><span class="chip">Promo</span><span class="chip">0:49</span><span class="chip">Opens the series</span></div></article><article class="item"><div class="cine"><video src="v/edu1.mp4" poster="v/edu1.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Layers and activations</h3><div class="chips"><span class="chip">Lesson</span><span class="chip">1:11</span></div></article><article class="item"><div class="cine"><video src="v/edu2.mp4" poster="v/edu2.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Learning with LLMs</h3><div class="chips"><span class="chip">Lesson</span><span class="chip">1:12</span></div></article><article class="item"><div class="cine"><video src="v/edu3.mp4" poster="v/edu3.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Column vectors</h3><div class="chips"><span class="chip">Lesson</span><span class="chip">1:05</span></div></article><article class="item"><div class="cine"><video src="v/edu4.mp4" poster="v/edu4.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Custom loss functions</h3><div class="chips"><span class="chip">Lesson</span><span class="chip">2:02</span></div></article><article class="item"><div class="cine"><video src="v/edu5.mp4" poster="v/edu5.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Trusting AI-written code</h3><div class="chips"><span class="chip">Lesson</span><span class="chip">1:35</span></div></article></div>
+<p class="note">Edited in Adobe Premiere Pro.</p>
+</div></section>
+
+<section id="zenant"><span class="tc">00:03:00:00<br>Chapter 2<br>Zenant</span><div>
+<h2>Zenant</h2>
+<p class="intro">Social media and video for a flat rental and co-living platform in Bangalore, my role since March 2026. Property tours, zero-deposit explainers and renter education, made for Instagram.</p>
+<div class="stats"><div><b>10K+</b><span>Instagram followers</span></div><div><b>150</b><span>posts</span></div><div><b>96K</b><span>views on the top reel shown</span></div></div>
+<div class="sub" id="zen-top">Most viewed</div><p>The highest-viewed reels on the profile.</p>
+<div class="grid four"><article class="item tall"><div class="phone"><video src="v/k3.mp4" poster="v/k3.jpg" muted loop playsinline preload="none"></video><span class="badge">96K views</span><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>1BHK in Maruti Nagar, BTM</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:27</span><span class="chip">Property tour</span></div></article><article class="item tall"><div class="phone"><video src="v/z1.mp4" poster="v/z1.jpg" muted loop playsinline preload="none"></video><span class="badge">47.9K views</span><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Furnished 1RK, BTM Layout</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:18</span><span class="chip">Property tour</span></div></article></div>
+<div class="sub" id="zen-edu">Educational reels</div><p>Short lessons that help renters avoid scams, protect their deposit and find good homes.</p>
+<div class="grid four"><article class="item tall"><div class="phone"><video src="v/e2.mp4" poster="v/e2.jpg" muted loop playsinline preload="none"></video><span class="badge">Educational</span><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>A guy almost lost his deposit</h3><div class="chips"><span class="chip">9:16</span><span class="chip">1:08</span><span class="chip">Story</span></div></article><article class="item tall"><div class="phone"><video src="v/e3.mp4" poster="v/e3.jpg" muted loop playsinline preload="none"></video><span class="badge">Educational</span><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Renting tips: the 5 km rule</h3><div class="chips"><span class="chip">9:16</span><span class="chip">0:53</span><span class="chip">Tips</span></div></article></div>
+<p class="note">View counts are from the public Instagram profile. <a href="https://www.instagram.com/zenant.club/" target="_blank" rel="noopener">See the full profile</a>.</p>
+</div></section>
+
+<section id="studio"><span class="tc">00:04:00:00<br>Chapter 1<br>My studio</span><div>
+<h2>Poonam Photography</h2>
+<p class="intro">This is where I learned the craft. Poonam Photography is our family's production studio in Munger, Bihar, started by my father as a wedding photography and videography business. I grew up around cameras and client meetings, and from 2016 to 2026 I ran the shoots, edited the films, graded the colour and handed over the final files myself. Weddings, family functions and college events taught me how to tell a story that people want to watch again.</p>
+<p class="intro" style="margin-top:-4px">A few of the films we made, shot and edited at the studio.</p>
+<div class="grid three"><article class="item"><div class="cine"><video src="v/st_kol.mp4" poster="v/st_kol.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Limbus and Elyssia fest highlights</h3><div class="chips"><span class="chip">16:9</span><span class="chip">2:00</span><span class="chip">Event film, 4K source</span><span class="chip">Poonam Photography</span></div></article><article class="item"><div class="cine"><video src="v/st_tt.mp4" poster="v/st_tt.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Anniversary celebration film</h3><div class="chips"><span class="chip">16:9</span><span class="chip">1:50</span><span class="chip">Cinematic edit</span><span class="chip">Poonam Photography</span></div></article><article class="item"><div class="cine"><video src="v/st_reels.mp4" poster="v/st_reels.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Wedding highlights reel</h3><div class="chips"><span class="chip">16:9</span><span class="chip">0:40</span><span class="chip">Fast cuts, music sync</span><span class="chip">Poonam Photography</span></div></article><article class="item"><div class="cine"><video src="v/st_wed.mp4" poster="v/st_wed.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Wedding film: Nichay and Parul</h3><div class="chips"><span class="chip">16:9</span><span class="chip">1:20</span><span class="chip">Cinematic edit</span><span class="chip">Poonam Photography</span></div></article><article class="item"><div class="cine"><video src="v/st_fest.mp4" poster="v/st_fest.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-pressed="false" type="button">Sound off</button></div><h3>Elyssia 2024, AIIMS Kalyani</h3><div class="chips"><span class="chip">16:9</span><span class="chip">1:31</span><span class="chip">Fest film</span><span class="chip">Poonam Photography</span></div></article></div>
+</div></section>
+
+<section id="skills"><span class="tc">00:05:00:00<br>Skills</span><div>
+<h2>Skills and software</h2>
+<div class="skills">
+<div><h3>Editing</h3><ul><li>Brand and story films</li><li>Reels and shorts</li><li>Educational lessons</li><li>Series with one consistent look</li></ul></div>
+<div><h3>Finishing</h3><ul><li>Motion graphics</li><li>Sound design and voice-over mixing</li><li>Captions and subtitles</li><li>Colour correction</li></ul></div>
+<div><h3>Software</h3><ul><li>Adobe Premiere Pro</li><li>EDIUS</li><li>Photoshop</li><li>Lightroom</li></ul></div>
+</div></div></section>
+
+<section id="contact"><span class="tc">00:06:00:00<br>Contact</span><div>
+<h2>Let's work together</h2>
+<ul class="contact">
+<li><span class="tc">Email</span><a href="mailto:aarushsingh863@gmail.com">aarushsingh863@gmail.com</a></li>
+<li><span class="tc">WhatsApp</span><a href="https://wa.me/917004577906" target="_blank" rel="noopener">+91 70045 77906</a></li>
+<li><span class="tc">LinkedIn</span><a href="https://www.linkedin.com/in/ayush-singh-1a36473a6" target="_blank" rel="noopener">linkedin.com/in/ayush-singh-1a36473a6</a></li>
+</ul></div></section>
+<footer class="tc">© 2026 Ayush · End of timeline</footer>
+</div>
+<script>
+(function(){
+var vids=[].slice.call(document.querySelectorAll('video'));
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lab(b,on){b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Sound on':'Sound off'}
+vids.forEach(function(v){
+ var box=v.parentNode,b=box.querySelector('.snd');
+ if(calm)v.controls=true;
+ if(b)b.addEventListener('click',function(e){e.stopPropagation();var on=v.muted;
+  vids.forEach(function(o){o.muted=true;var x=o.parentNode.querySelector('.snd');if(x)lab(x,false)});
+  if(on){v.muted=false;lab(b,true);v.currentTime=0;v.play().catch(function(){})}});
+ box.addEventListener('click',function(e){if(e.target.closest('.snd'))return;if(v.paused)v.play().catch(function(){});else v.pause()});
+});
+var q=[],act=0,MAX=3;
+function pump(){while(act<MAX&&q.length){var v=q.shift();act++;(function(v){var d=0;function done(){if(d)return;d=1;act--;pump()}
+ v.addEventListener('canplay',done,{once:true});v.addEventListener('error',done,{once:true});setTimeout(done,7000);v.preload='auto';v.load();})(v)}}
+function warm(v){if(v._w)return;v._w=1;q.push(v);pump()}
+if('IntersectionObserver' in window){
+ var wo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){warm(e.target);wo.unobserve(e.target)}})},{rootMargin:'1600px 0px'});
+ vids.forEach(function(v){wo.observe(v)});
+ if(!calm){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else{e.target.pause()}})},{threshold:.2});
+  vids.forEach(function(v){io.observe(v)});}
+}else{vids.forEach(function(v){v.preload='auto'})}
+})();
+</script>
+
+</body></html>
